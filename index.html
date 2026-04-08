@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        #out { border: 1px solid #ccc; display: none; width: 200px; position: absolute; background: #fff; }
+        .sug { padding: 5px; cursor: pointer; }
+        .sug:hover { background: #eee; }
+    </style>
+</head>
+<body>
+    <input id="in" placeholder="Search (e.g. Arduino)" autocomplete="off">
+    <div id="out"></div>
+
+    <script>
+        const items = ["Arduino", "8051 IC", "DHT11", "Sensor", "LED", "ESP32"];
+
+        $("#in").on("keyup", function() {
+            let val = $(this).val().toLowerCase();
+            let res = items.filter(i => i.toLowerCase().includes(val));
+            
+            if (val && res.length) {
+                $("#out").html(res.map(r => `<div class="sug">${r}</div>`)).show();
+            } else {
+                $("#out").hide();
+            }
+        });
+
+        $(document).on("click", ".sug", function() {
+            $("#in").val($(this).text());
+            $("#out").hide();
+        });
+    </script>
+</body>
+</html>
